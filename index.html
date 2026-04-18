@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Languages of Appreciation Quiz</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    .question { margin-bottom: 20px; }
+    .options button {
+      margin: 5px; padding: 10px; width: 90%; text-align: left;
+      border: 1px solid #ccc; background: #f9f9f9; cursor: pointer;
+    }
+    .options button.selected {
+      background: #cce5ff; border-color: #3399ff;
+    }
+    #results { margin-top: 30px; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>Languages of Appreciation Quiz</h1>
+  <p>Select the option that resonates most with you for each question.</p>
+
+  <div id="quiz"></div>
+  <button onclick="showResults()">Submit Quiz</button>
+
+  <div id="results"></div>
+
+  <script>
+    const questions = [
+      {A:"I appreciate when someone gives me their undivided attention.", B:"I appreciate when others assist me with jobs or projects.", catA:"Quality Time", catB:"Acts of Service"},
+      {A:"When someone buys lunch for me, it communicates that I’m important to them.", B:"Being thanked for the work I do is really important to me.", catA:"Receiving Gifts", catB:"Words of Affirmation"},
+      {A:"I appreciate when my colleagues choose to spend time with me.", B:"I appreciate when I’m given tickets to an activity I enjoy.", catA:"Quality Time", catB:"Receiving Gifts"},
+      {A:"It motivates me when others praise me verbally.", B:"It energizes me when those around me help me with tasks.", catA:"Words of Affirmation", catB:"Acts of Service"},
+      {A:"When I’m having a difficult day, it means a lot if someone helps me with a project.", B:"When I’m having a difficult day, it means a lot when someone stops and asks how I’m doing.", catA:"Acts of Service", catB:"Quality Time"},
+      {A:"I’m more likely to persevere when someone thanks me for my work.", B:"When others show genuine interest and listen to me, it helps me persevere.", catA:"Words of Affirmation", catB:"Quality Time"},
+      {A:"I feel valued when people take time to listen to my concerns.", B:"I feel valued when people celebrate my birthday with a gift.", catA:"Quality Time", catB:"Receiving Gifts"},
+      {A:"I receive an emotional lift when I get a gift from a friend or coworker.", B:"I feel supported when colleagues help me when I’m overloaded.", catA:"Receiving Gifts", catB:"Acts of Service"},
+      {A:"I appreciate when someone notices and compliments my efforts.", B:"I appreciate when someone spends time with me outside of work.", catA:"Words of Affirmation", catB:"Quality Time"},
+      {A:"I feel cared for when someone surprises me with a thoughtful gift.", B:"I feel cared for when someone helps me finish a task I’m struggling with.", catA:"Receiving Gifts", catB:"Acts of Service"},
+      {A:"I feel encouraged when someone tells me I’m doing a good job.", B:"I feel encouraged when someone sits down and listens to me.", catA:"Words of Affirmation", catB:"Quality Time"},
+      {A:"I feel appreciated when someone brings me coffee or a snack.", B:"I feel appreciated when someone thanks me for my contribution.", catA:"Receiving Gifts", catB:"Words of Affirmation"},
+      {A:"I feel valued when someone helps me with a responsibility.", B:"I feel valued when someone spends time talking with me.", catA:"Acts of Service", catB:"Quality Time"},
+      {A:"I feel recognized when someone gives me a small gift.", B:"I feel recognized when someone praises me in front of others.", catA:"Receiving Gifts", catB:"Words of Affirmation"},
+      {A:"I feel supported when someone helps me with a project deadline.", B:"I feel supported when someone takes time to check in with me.", catA:"Acts of Service", catB:"Quality Time"},
+      {A:"I feel appreciated when someone surprises me with tickets to an event.", B:"I feel appreciated when someone tells me how much they value my work.", catA:"Receiving Gifts", catB:"Words of Affirmation"},
+      {A:"I feel cared for when someone listens carefully to my concerns.", B:"I feel cared for when someone helps me with errands or tasks.", catA:"Quality Time", catB:"Acts of Service"},
+      {A:"I feel valued when someone gives me a gift that shows they know me well.", B:"I feel valued when someone spends quality time with me.", catA:"Receiving Gifts", catB:"Quality Time"}
+    ];
+
+    const scores = { "Words of Affirmation":0, "Quality Time":0, "Acts of Service":0, "Receiving Gifts":0 };
+    const answers = {};
+
+    function buildQuiz() {
+      const quizDiv = document.getElementById("quiz");
+      questions.forEach((q, i) => {
+        const qDiv = document.createElement("div");
+        qDiv.className = "question";
+        qDiv.innerHTML = `<p>Q${i+1}:</p>
+          <div class="options">
+            <button id="q${i}A" onclick="select('${q.catA}', ${i}, 'A')">${q.A}</button>
+            <button id="q${i}B" onclick="select('${q.catB}', ${i}, 'B')">${q.B}</button>
+          </div>`;
+        quizDiv.appendChild(qDiv);
+      });
+    }
+
+    function select(category, index, choice) {
+      answers[index] = category;
+      // remove previous selection highlight
+      document.getElementById(`q${index}A`).classList.remove("selected");
+      document.getElementById(`q${index}B`).classList.remove("selected");
+      // highlight current choice
+      document.getElementById(`q${index}${choice}`).classList.add("selected");
+    }
+
+    function showResults() {
+      for (let cat in scores) scores[cat] = 0;
+      for (let idx in answers) scores[answers[idx]]++;
+      const sorted = Object.entries(scores).sort((a,b)=>b[1]-a[1]);
+      const primary = sorted[0];
+      const secondary = sorted[1];
+      document.getElementById("results").innerHTML =
+        `Primary Appreciation Language: ${primary[0]} (${primary[1]} points)<br>
+         Secondary Appreciation Language: ${secondary[0]} (${secondary[1]} points)`;
+    }
+
+    buildQuiz();
+  </script>
+</body>
+</html>
